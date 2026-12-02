@@ -1,5 +1,3 @@
-using TheSnake.Core;
-
 namespace TheSnake.Core.Tests;
 
 [TestClass]
@@ -163,9 +161,12 @@ public sealed class ProgressionTests
     [TestMethod]
     public void ThemesUnlockByLevel()
     {
-        Assert.AreEqual(8, Progression.UnlockedThemes(1).Count(), "eight themes are free from the start");
-        CollectionAssert.Contains(Progression.UnlockedThemes(1).ToList(), "Paper");
-        CollectionAssert.DoesNotContain(Progression.UnlockedThemes(4).ToList(), "Game Boy");
-        CollectionAssert.Contains(Progression.UnlockedThemes(5).ToList(), "Game Boy");
+        static List<string> Unlocked(int level) =>
+            Progression.ThemeUnlocks.Where(t => t.Level <= level).Select(t => t.Theme).ToList();
+
+        Assert.AreEqual(8, Unlocked(1).Count, "eight themes are free from the start");
+        CollectionAssert.Contains(Unlocked(1), "Paper");
+        CollectionAssert.DoesNotContain(Unlocked(4), "Game Boy");
+        CollectionAssert.Contains(Unlocked(5), "Game Boy");
     }
 }

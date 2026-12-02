@@ -189,13 +189,6 @@ public sealed class GameEngine
         return true;
     }
 
-    /// <summary>Queues a turn relative to where the snake will be heading.</summary>
-    public bool QueueRelativeTurn(bool right)
-    {
-        var last = _turns.Count > 0 ? _turns.Last() : Heading;
-        return QueueTurn(right ? last.TurnRight() : last.TurnLeft());
-    }
-
     public TickEvents Tick()
     {
         if (IsOver)

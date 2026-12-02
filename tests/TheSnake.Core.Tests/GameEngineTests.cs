@@ -1,5 +1,3 @@
-using TheSnake.Core;
-
 namespace TheSnake.Core.Tests;
 
 /// <summary>Always returns 0, so food spawns on the first free cell in reading order (top left).</summary>

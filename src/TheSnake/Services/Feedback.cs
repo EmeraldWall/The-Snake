@@ -17,13 +17,6 @@ public interface ISoundService
     void Play(Sfx sound);
 }
 
-public sealed class SilentSoundService : ISoundService
-{
-    public void Play(Sfx sound)
-    {
-    }
-}
-
 /// <summary>Sound and vibration, each respecting its own setting.</summary>
 public sealed class Feedback(ISoundService sound, AppSettings settings)
 {

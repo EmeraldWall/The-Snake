@@ -43,24 +43,3 @@ public interface IGamesService
         _ => null,
     };
 }
-
-public sealed class NoGamesService : IGamesService
-{
-    public bool IsConfigured => false;
-
-    public bool IsSignedIn => false;
-
-    public event EventHandler? SignInChanged { add { } remove { } }
-
-    public Task RefreshSignInAsync() => Task.CompletedTask;
-
-    public Task<bool> SignInAsync() => Task.FromResult(false);
-
-    public void Submit(Board board, long score)
-    {
-    }
-
-    public Task<string?> GetRankTextAsync(Board board) => Task.FromResult<string?>(null);
-
-    public Task ShowLeaderboardAsync(Board? board = null) => Task.CompletedTask;
-}

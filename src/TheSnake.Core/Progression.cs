@@ -44,8 +44,6 @@ public sealed class PlayerProgress
 
     public List<Mission> Missions { get; set; } = [];
 
-    public bool RerollUsed { get; set; }
-
     public string LastDailyDate { get; set; } = "";
 
     public int DailyScoreToday { get; set; }
@@ -113,9 +111,6 @@ public static class Progression
         return level >= MaxLevel ? 1 : (double)xp / XpForNextLevel(level);
     }
 
-    public static IEnumerable<string> UnlockedThemes(int level) =>
-        ThemeUnlocks.Where(t => t.Level <= level).Select(t => t.Theme);
-
     /// <summary>Makes sure today's three missions exist. They are the same for every player on a UTC day.</summary>
     public static void EnsureMissions(PlayerProgress progress, DateOnly utcToday)
     {
@@ -126,29 +121,7 @@ public static class Progression
         }
 
         progress.MissionsDate = key;
-        progress.RerollUsed = false;
         progress.Missions = PickMissions(new SeedRandom(Seeds.Daily(utcToday) ^ 0x5EED), 3);
-    }
-
-    public static bool Reroll(PlayerProgress progress, int index, DateOnly utcToday)
-    {
-        EnsureMissions(progress, utcToday);
-        if (progress.RerollUsed || index < 0 || index >= progress.Missions.Count || progress.Missions[index].Done)
-        {
-            return false;
-        }
-
-        var random = new SeedRandom((ulong)DateTime.UtcNow.Ticks);
-        Mission replacement;
-        do
-        {
-            replacement = PickMissions(random, 1)[0];
-        }
-        while (progress.Missions.Any(m => m.Kind == replacement.Kind));
-
-        progress.Missions[index] = replacement;
-        progress.RerollUsed = true;
-        return true;
     }
 
     public static RunReward ApplyRun(PlayerProgress progress, RunSummary run, DateOnly utcToday)

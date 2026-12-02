@@ -1,4 +1,3 @@
-using TheSnake.Core;
 using TheSnake.Core.Battle;
 
 namespace TheSnake.Core.Tests;

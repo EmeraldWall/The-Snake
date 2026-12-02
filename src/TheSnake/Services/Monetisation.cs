@@ -1,12 +1,12 @@
 namespace TheSnake.Services;
 
 /// <summary>
-/// AdMob IDs. These are Google's public test IDs, which always show test ads and are safe to use
-/// in development. Replace both with the real IDs from the AdMob console before a Play Store release.
+/// AdMob banner unit. This is Google's public test ID, which always shows test ads and is safe to use in
+/// development. Replace it, and the app ID in Platforms/Android/AndroidManifest.xml, with the real IDs from
+/// the AdMob console before a Play Store release.
 /// </summary>
 public static class AdConfig
 {
-    public const string AppId = "ca-app-pub-3940256099942544~3347511713";
     public const string BannerUnitId = "ca-app-pub-3940256099942544/9214589741";
 }
 
@@ -51,20 +51,4 @@ public interface IStoreService
     Task RefreshAsync();
 
     Task<PurchaseOutcome> BuyRemoveAdsAsync();
-}
-
-/// <summary>Used where Google Play services are missing: no ads, no purchases, the game still works.</summary>
-public sealed class NoAdService : IAdService
-{
-    public bool CanRequestAds => false;
-
-    public bool PrivacyOptionsRequired => false;
-
-    public event EventHandler? StateChanged { add { } remove { } }
-
-    public Task InitializeAsync() => Task.CompletedTask;
-
-    public Task ShowPrivacyOptionsAsync() => Task.CompletedTask;
-
-    public double BannerHeight(double widthDp) => 0;
 }

@@ -67,3 +67,5 @@ This is the first playable test build of spec 2.0. It is a test build, not a sto
 
 * The game rules live in a separate `TheSnake.Core` class library instead of a `Core` folder inside the app, so the MSTest project can test them without Android.
 * A paused run is kept in memory, not saved to disk. If Android closes the app while a run is paused, that run is lost.
+* Spec 12.2 asks for a fake of every Google service. Because the app only targets Android, those fakes were only compiled for other platforms and never ran, so they were removed in the December 2026 clean up. The game still runs without Play Games, ads or purchases when those services do not answer.
+* The mission reroll from spec section 6 has no button yet. Its unused engine code was removed in the clean up and can be added back with the button.

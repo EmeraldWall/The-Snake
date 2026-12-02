@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
 	<application android:allowBackup="true" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true" android:label="The Snake">
-		<!-- AdMob app ID. This is Google's public test ID. Replace it with the real one before release (see Services/Monetisation.cs). -->
+		<!-- AdMob app ID. This is Google's public test ID. Replace it with the real one before release, along with the banner unit in Services/Monetisation.cs. -->
 		<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713" />
 
 		<!-- Play Games Services project ID, from Resources/values/games.xml. -->
