@@ -38,3 +38,7 @@ dotnet publish src/TheSnake -f net10.0-android -c Release -p:AndroidPackageForma
 * Create the one time product `remove_ads` in Play Console.
 * Sign with your own upload key, not the debug key.
 * Set up Play Games Services in Play Console, create four leaderboards (Endless, Daily Run, Weekly Arena, Retro 97), and put the project ID and leaderboard IDs in `src/TheSnake/Platforms/Android/Resources/values/games.xml`.
+
+## License
+
+The Snake is proprietary software. Copyright (c) 2026 EmeraldWall. All rights reserved, see [LICENSE](LICENSE). The code is public to read on GitHub, but it may not be copied, built, changed or redistributed.
