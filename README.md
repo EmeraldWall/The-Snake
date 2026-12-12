@@ -1,43 +1,49 @@
 # The Snake
 
-A modern, Nokia inspired Snake game for Android, built with .NET MAUI in Visual Studio.
-Package name `com.vishvplus.thesnakegame`.
+The Snake you remember, rebuilt for today's Android phones.
 
-## Documents
+Guide your snake, eat to grow, and never bite your own tail. It starts simple and gets fast, and one more run is always tempting.
 
-* [docs/SnakeGameSpecification.md](docs/SnakeGameSpecification.md) is the full game specification (version 2.0, Android 17, .NET MAUI, Visual Studio, ads, Remove ads purchase, Google Play Games).
-* [docs/UIUXAudit.md](docs/UIUXAudit.md) is the UI and UX audit and the TPB, Innovation Diffusion Theory and VRIO reasoning behind the design choices.
-* [docs/MarketStrategy.md](docs/MarketStrategy.md) covers points of parity and difference and the Blue Ocean strategy.
-* [docs/BuildStatus.md](docs/BuildStatus.md) says what build 0.1.0 contains and what is still to come.
+## Ways to play
 
-## Projects
+* **Endless.** Play as long as you last. The snake speeds up as it grows, and the board fills your whole screen.
+* **Daily Run.** One new board every day, the same for every player in the world. Your first run of the day is the one that counts.
+* **Weekly Arena.** A fresh obstacle board every week. Keep trying to beat your best.
+* **Retro 97.** The classic phone Snake rules and look, with walls, mazes and nine speed levels. Purist mode is there for the hard core.
+* **Nearby Battle.** Two to four phones in the same room, last snake standing wins. No internet needed.
+* **Challenge a friend.** Every Daily, Weekly and Retro run has a short code. Share it and your friend plays the exact same board.
 
-| Project | What it is |
-|---|---|
-| `src/TheSnake.Core` | Pure C# game rules, seeds, challenge codes and progression. No MAUI or Android code |
-| `src/TheSnake` | The .NET MAUI Android app: screens, rendering, controls, ads and billing |
-| `tests/TheSnake.Core.Tests` | MSTest unit tests for the Core project |
+## Make it yours
 
-## Build in Visual Studio 2026
+* 18 themes, from neon and ocean to light paper and classic LCD screens. Eight are free from the start and the rest unlock as you level up.
+* Choose your snake's colour, skin, body shape and food style.
+* Swipe, tap left or right, use an on screen pad, or plug in a keyboard or game controller.
 
-1. Install the ".NET Multi platform App UI development" workload.
-2. Open `TheSnake.sln`, set `TheSnake` as the startup project and pick an Android emulator or phone.
-3. Press F5 to run. Run the tests from Test Explorer.
-4. For a release, right click `TheSnake`, choose **Publish**, and sign the AAB with your own upload key in the Archive Manager.
+## Keep coming back
 
-## Build from the command line
+* Earn XP and climb 50 levels.
+* Three new missions every day and a daily streak to protect.
+* Combos, near misses, golden food and power ups such as Slow Time, Phase and Magnet.
+* Google Play Games leaderboards to see how you rank.
 
-```
-dotnet test tests/TheSnake.Core.Tests
-dotnet publish src/TheSnake -f net10.0-android -c Release -p:AndroidPackageFormats=apk
-```
+## Fair to play
 
-## Before a Play Store release
+* One small banner ad at the bottom of the screen, kept clear of your controls. No video ads and nothing that interrupts a run.
+* A single small purchase removes the ad for good, on every phone signed in to your Google account.
+* Nothing to buy for power. Every theme and unlock is earned by playing.
+* Where the law requires it, you choose how ads use your data, and you can change your choice any time in Settings.
 
-* Replace the AdMob test IDs with your real ones: the app ID in `src/TheSnake/Platforms/Android/AndroidManifest.xml` and the banner unit in `src/TheSnake/Services/Monetisation.cs`.
-* Create the one time product `remove_ads` in Play Console.
-* Sign with your own upload key, not the debug key.
-* Set up Play Games Services in Play Console, create four leaderboards (Endless, Daily Run, Weekly Arena, Retro 97), and put the project ID and leaderboard IDs in `src/TheSnake/Platforms/Android/Resources/values/games.xml`.
+## Requirements
+
+Android 7.0 or later. Nearby Battle uses Bluetooth and Wi Fi, and only asks for those permissions when you host or join a battle.
+
+## Get it
+
+Coming soon on Google Play.
+
+## Something wrong?
+
+If the game ever closes unexpectedly, it offers to share a short error report the next time you open it. Sharing it helps us fix the problem.
 
 ## License
 
