@@ -41,4 +41,4 @@ dotnet publish src/TheSnake -f net10.0-android -c Release -p:AndroidPackageForma
 
 ## License
 
-The Snake is proprietary software. Copyright (c) 2026 EmeraldWall. All rights reserved, see [LICENSE](LICENSE). The code is public to read on GitHub, but it may not be copied, built, changed or redistributed.
+The Snake is proprietary software. Copyright (c) 2026 VISHVPlus. All rights reserved, see [LICENSE](LICENSE). The code is public to read on GitHub, but it may not be copied, built, changed or redistributed.

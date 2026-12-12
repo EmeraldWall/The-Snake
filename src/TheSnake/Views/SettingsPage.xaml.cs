@@ -142,7 +142,7 @@ public partial class SettingsPage : ContentPage, IHasSheetHost
 
         // About.
         Body.Children.Add(Kit.Section("About"));
-        Body.Children.Add(Muted($"The Snake {AppInfo.Current.VersionString} ({AppInfo.Current.BuildString})\n{AppInfo.Current.PackageName}\nMade with .NET MAUI in Visual Studio.\nOne banner ad keeps the game free. One small purchase removes it for good."));
+        Body.Children.Add(Muted($"The Snake {AppInfo.Current.VersionString} ({AppInfo.Current.BuildString})\n{AppInfo.Current.PackageName}\nCopyright (c) 2026 VISHVPlus. All rights reserved.\nMade with .NET MAUI in Visual Studio.\nOne banner ad keeps the game free. One small purchase removes it for good."));
     }
 
     private View ThemeTile(Theme theme, bool locked, int needed, bool selected, Action onPick)

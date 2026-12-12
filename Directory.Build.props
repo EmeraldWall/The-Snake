@@ -1,0 +1,9 @@
+<Project>
+  <!-- Owner and copyright for every project in the solution (see LICENSE). -->
+  <PropertyGroup>
+    <Authors>VISHVPlus</Authors>
+    <Company>VISHVPlus</Company>
+    <Product>The Snake</Product>
+    <Copyright>Copyright (c) 2026 VISHVPlus. All rights reserved.</Copyright>
+  </PropertyGroup>
+</Project>
